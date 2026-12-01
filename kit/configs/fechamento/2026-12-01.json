@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-01",
+ "ibov": {"pontos": "174.631", "var": -2.08},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,59", "var": 0.33},
+  {"rotulo": "Na semana", "var": -1.10}
+ ],
+ "altas": [["BBAS3", "Banco do Brasil", 2.46], ["PRIO3", "PRIO", 1.38], ["BRAV3", "Brava Energia", 0.99], ["PETR3", "Petrobras", 0.74], ["SANB11", "Santander", 0.73]],
+ "baixas": [["RENT3", "Localiza", -9.87], ["VIVA3", "Vivara", -6.75], ["NATU3", "Natura", -6.36], ["MRVE3", "MRV", -6.19], ["AZZA3", "Azzas", -5.90]],
+ "fonte": "Fechamento de 01/12/2026. Fonte: B3"
+}
