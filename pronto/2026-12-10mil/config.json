@@ -1,0 +1,50 @@
+{
+ "titulo": "R$ 10 MIL: QUANTO RENDE?",
+ "tsize": 68,
+ "top": 410,
+ "cols": 3,
+ "itens": [
+  {
+   "logo": "assets/logo_si_picpay.svg",
+   "fundo": "#21c25e",
+   "valor": "R$ 100",
+   "det": "121% CDI<br>1,01% ao mês",
+   "lim": "Limite: R$ 10 mil"
+  },
+  {
+   "logo": "assets/logo_si_nubank.svg",
+   "fundo": "#820ad1",
+   "valor": "R$ 99",
+   "det": "120% CDI<br>1,00% ao mês",
+   "lim": "Limite: R$ 10 mil"
+  },
+  {
+   "logo": "assets/logo_si_mercadopago.svg",
+   "fundo": "#00b1ea",
+   "valor": "R$ 99",
+   "det": "120% CDI<br>1,00% ao mês",
+   "lim": "Limite: R$ 10 mil"
+  },
+  {
+   "logo": "assets/logo_sofisa_txt.svg",
+   "fundo": "#00875a",
+   "valor": "R$ 87",
+   "det": "105% CDI<br>0,87% ao mês",
+   "lim": "Sem limite"
+  },
+  {
+   "logo": "assets/logo_inter_txt.svg",
+   "fundo": "#ff7a00",
+   "valor": "R$ 83",
+   "det": "100% CDI<br>0,83% ao mês",
+   "lim": "Sem limite"
+  },
+  {
+   "emoji": "🐷",
+   "valor": "R$ 66",
+   "det": "Poupança<br>0,50% + TR = 0,66%",
+   "lim": "Sem limite"
+  }
+ ],
+ "nota": ""
+}

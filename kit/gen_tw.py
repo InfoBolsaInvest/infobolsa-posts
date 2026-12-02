@@ -18,6 +18,8 @@ body{background:linear-gradient(172deg,#ffffff 0%,#ffffff 58%,#eef6f1 100%)!impo
 .lq.em{font-size:112px;line-height:1}
 .it .v{font-weight:700;font-size:50px;letter-spacing:-1px;color:#162526;line-height:1.1}
 .it .d{font-size:25px;color:#3f5552;line-height:1.3;margin-top:4px}
+.it .lm{margin-top:12px;font-size:21px;font-weight:600;line-height:1.25;color:#7a5600;background:#fff3d6;border-radius:14px;padding:8px 12px}
+.it .lm.ok{color:#0f7a43;background:#e3f3e9}
 """
 
 def grade(c):
@@ -25,7 +27,7 @@ def grade(c):
     for x in c["itens"]:
         lq = (f'<div class="lq em">{x["emoji"]}</div>' if x.get("emoji")
               else f'<div class="lq" style="background:{x["fundo"]}"><img src="{x["logo"]}"></div>')
-        it += f'<div class="it">{lq}<div class="v num">{x["valor"]}</div><div class="d">{x.get("det", "")}</div></div>'
+        it += f'<div class="it">{lq}<div class="v num">{x["valor"]}</div><div class="d">{x.get("det", "")}</div>' + (f'<div class="lm">{x["lim"]}</div>' if x.get("lim") else "") + '</div>'
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS.replace('FS/', FS)}{EXTRA}</style></head>
 <body style="--fg:#162526;--sub:#3f5552;--foto:#162526;--ts:{c.get("tsize", 76)}px"><div class="luz"></div>{curva("branco")}
 <div class="cab"><div class="ft"><img src="assets/foto.png" alt=""></div>
