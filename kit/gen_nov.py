@@ -110,3 +110,44 @@ B = [("BRAV3", "Brava", -28.88, "#0d3b4f"), ("PETR3", "Petrobras ON", -21.71, Tr
 open("n3.html", "w").write(pag('<div class="t">As 5 ações que <b>mais caíram</b> em novembro 📉</div>'
                                f'<div class="bs">{barras(B, False)}</div>'
                                '<div class="ob">Petróleo foi o setor que <b>mais apanhou</b>: 4 das 5 maiores quedas.</div>', 60, CSS2))
+
+# 4. Versão em imagem única
+W2, H2 = 400, 150
+ys2 = [8 + (hi - v) / (hi - lo) * (H2 - 16) for _, v in S]
+xs2 = [i * W2 / (len(S) - 1) for i in range(len(S))]
+pts2 = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs2, ys2))
+ar2 = f"M0,{H2} L" + " L".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs2, ys2)) + f" L{W2},{H2} Z"
+sp = (f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}" style="overflow:visible">'
+      f'<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fae72" stop-opacity=".35"/><stop offset="1" stop-color="#3fae72" stop-opacity="0"/></linearGradient></defs>'
+      f'<path d="{ar2}" fill="url(#g2)"/><polyline points="{pts2}" fill="none" stroke="#5fd08f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+      f'<circle cx="{xs2[-1]:.1f}" cy="{ys2[-1]:.1f}" r="9" fill="#5fd08f" stroke="#162526" stroke-width="3"/></svg>')
+CSS4 = """
+.ib{position:absolute;left:84px;right:84px;top:420px;height:230px;background:#162526;border-radius:32px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box}
+.ib .l{color:#fff}
+.ib .l small{display:block;font-size:24px;letter-spacing:3px;font-weight:700;color:#FFB400}
+.ib .l .v{font-size:96px;font-weight:700;letter-spacing:-3px;color:#5fd08f;line-height:1;margin:6px 0}
+.ib .l span{font-size:24px;color:#c9d8d1}
+.cl2{position:absolute;left:84px;right:84px;top:690px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.cl2 h3{margin:0 0 6px;font-size:32px;font-weight:700;padding-bottom:14px;border-bottom:4px solid}
+.cl2 .r{display:flex;align-items:center;gap:16px;height:104px;border-bottom:3px solid #dfe6e3}
+.cl2 .lq{flex:none;width:72px;height:72px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff}
+.cl2 .lq img{width:100%;height:100%;object-fit:cover}
+.cl2 .tk{display:block!important;flex:1;font-weight:700;font-size:30px;color:#162526;line-height:1.1}
+.cl2 .tk small{display:block!important;margin-top:2px;font-size:21px;font-weight:400;color:#7b8f8a}
+.cl2 .p{font-weight:700;font-size:31px}
+"""
+
+
+def col(tit, itens, cor):
+    out = f'<div><h3 style="color:{cor};border-color:{cor}">{tit}</h3>'
+    for t, n, v, lg in itens:
+        lq = f'<div class="lq"><img src="assets/logos_b3/{t}.png"></div>' if lg is True else f'<div class="lq" style="background:{lg}">{n}</div>'
+        out += f'<div class="r">{lq}<div class="tk">{t}<small>{n}</small></div><div class="p num" style="color:{cor}">{pc(v)}</div></div>'
+    return out + "</div>"
+
+
+open("n4.html", "w").write(pag('<div class="t">Como a bolsa <b>fechou novembro</b> 📊</div>'
+                               '<div class="ib"><div class="l"><small>IBOVESPA NO MÊS</small><div class="v num">+6,21%</div>'
+                               '<span>178.348 pts · 2º melhor mês do ano</span></div>' + sp + '</div>'
+                               '<div class="cl2">' + col("🚀 Mais subiram", A, "#0f7a43") + col("📉 Mais caíram", B, "#c0392b") + '</div>',
+                               60, CSS4))
