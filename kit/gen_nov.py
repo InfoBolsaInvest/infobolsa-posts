@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Carrossel 03/12/2026: Ibovespa em novembro, maiores altas e baixas."""
+import os, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ".")
+from gen_inst import CSS, FS, SELO, SCRIPT, curva
+
+BASE = """
+body{background:linear-gradient(172deg,#ffffff 0%,#ffffff 58%,#eef6f1 100%)!important}
+.luz{position:absolute;inset:0;background:radial-gradient(ellipse 760px 620px at 100% 100%,rgba(15,122,67,.07),transparent 70%)}
+.cab{top:70px}
+.t{position:absolute;left:84px;right:84px;top:245px;font-weight:400;font-size:var(--ts,60px);line-height:1.15;letter-spacing:-1px;color:#162526}
+.t b{font-weight:700}
+.t:after{content:'';display:block;width:110px;height:7px;border-radius:4px;background:#FFB400;margin-top:24px}
+"""
+
+
+def pag(corpo, ts=60, extra=""):
+    h = (f'<div class="cab"><div class="ft"><img src="assets/foto.png" alt=""></div>'
+         f'<div><div class="nm">Douglas Medeiros {SELO}</div><div class="ar">@infobolsainvestimentos</div></div></div>')
+    return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS.replace("FS/", FS)}{BASE}{extra}</style></head>'
+            f'<body style="--fg:#162526;--sub:#3f5552;--foto:#162526;--ts:{ts}px"><div class="luz"></div>{curva("branco")}{h}{corpo}{SCRIPT}</body></html>')
+
+
+pc = lambda v: ("+" if v > 0 else "−") + f"{abs(v):.2f}".replace(".", ",") + "%"
+br = lambda v: f"{v:,.0f}".replace(",", ".")
+
+# 1. Ibovespa no mês (gráfico de linha)
+S = [("30/10", 167921.80), ("03/11", 165569.36), ("04/11", 167525.80), ("05/11", 166595.70), ("06/11", 168498.45), ("09/11", 171906.50),
+     ("10/11", 171454.42), ("11/11", 172268.70), ("12/11", 171324.31), ("13/11", 172457.77), ("16/11", 169168.45), ("17/11", 169815.73),
+     ("18/11", 167537.95), ("19/11", 166376.44), ("23/11", 164843.98), ("24/11", 164088.77), ("25/11", 166880.12), ("26/11", 176707.23),
+     ("27/11", 176573.34), ("30/11", 178348.24)]
+W, H, PX, PY = 912, 430, 10, 40
+lo, hi = 162000, 180000
+xs = [PX + i * (W - 2 * PX) / (len(S) - 1) for i in range(len(S))]
+ys = [PY + (hi - v) / (hi - lo) * (H - 2 * PY) for _, v in S]
+pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys))
+area = f"M{xs[0]:.1f},{H} L" + " L".join(f"{x:.1f},{y:.1f}" for x, y in zip(xs, ys)) + f" L{xs[-1]:.1f},{H} Z"
+grid = "".join(f'<line x1="0" x2="{W}" y1="{PY + (hi - g) / (hi - lo) * (H - 2 * PY):.1f}" y2="{PY + (hi - g) / (hi - lo) * (H - 2 * PY):.1f}" stroke="#dfe6e3" stroke-width="2" stroke-dasharray="6 8"/>'
+               for g in (165000, 170000, 175000))
+i24, i26 = 15, 17
+svg = (f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="overflow:visible">'
+       f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7a43" stop-opacity=".22"/><stop offset="1" stop-color="#0f7a43" stop-opacity="0"/></linearGradient></defs>'
+       f'{grid}<path d="{area}" fill="url(#g)"/><polyline points="{pts}" fill="none" stroke="#0f7a43" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
+       f'<circle cx="{xs[i24]:.1f}" cy="{ys[i24]:.1f}" r="11" fill="#c0392b" stroke="#fff" stroke-width="4"/>'
+       f'<circle cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="12" fill="#0f7a43" stroke="#fff" stroke-width="4"/>'
+       f'<circle cx="{xs[i26]:.1f}" cy="{ys[i26]:.1f}" r="11" fill="#FFB400" stroke="#fff" stroke-width="4"/>'
+       f'<text x="{xs[0]:.1f}" y="{H + 34}" font-size="22" fill="#7b8f8a">30/out</text>'
+       f'<text x="{xs[-1]:.1f}" y="{H + 34}" font-size="22" fill="#7b8f8a" text-anchor="end">30/nov</text></svg>')
+CSS1 = """
+.hd{position:absolute;left:84px;right:84px;top:440px;display:flex;align-items:flex-end;justify-content:space-between}
+.hd .v{font-weight:700;font-size:128px;letter-spacing:-4px;color:#0f7a43;line-height:.9}
+.hd .p{text-align:right;font-size:28px;color:#3f5552;line-height:1.35}
+.hd .p b{display:block;font-size:42px;color:#162526;font-weight:700}
+.gr{position:absolute;left:84px;top:640px}
+.an{position:absolute;font-size:23px;line-height:1.25;color:#162526;background:#fff;border:1.5px solid #e3ece7;border-radius:14px;padding:10px 14px;box-shadow:0 6px 16px rgba(22,37,38,.06)}
+.an b{display:block;font-weight:700}
+.ft2{position:absolute;left:84px;right:84px;bottom:70px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ft2 div{background:#162526;color:#fff;border-radius:22px;padding:20px 26px;font-size:24px;line-height:1.3}
+.ft2 b{display:block;color:#FFB400;font-size:40px;font-weight:700}
+"""
+ax = lambda i: 84 + xs[i]
+ay = lambda i: 640 + ys[i]
+html = pag('<div class="t">Como a bolsa <b>fechou novembro</b> 📊</div>'
+           '<div class="hd"><div class="v num">+6,21%</div><div class="p">Ibovespa no mês<b class="num">178.348 pts</b></div></div>'
+           f'<div class="gr">{svg}</div>'
+           f'<div class="an" style="left:{ax(i24) - 330:.0f}px;top:{ay(i24) + 22:.0f}px"><b>24/11: 164.089 pts</b>menor nível do mês</div>'
+           f'<div class="an" style="left:{ax(i26) - 380:.0f}px;top:{ay(i26) - 92:.0f}px"><b>26/11: +6,07% num dia</b>com Trabuco na Fazenda</div>'
+           '<div class="ft2"><div><b class="num">2º melhor</b>mês de 2026, atrás só de janeiro</div><div><b class="num">+10,69%</b>é o acumulado do Ibovespa no ano</div></div>',
+           60, CSS1)
+open("n1.html", "w").write(html)
+
+# 2 e 3. Barras
+CSS2 = """
+.bs{position:absolute;left:84px;right:84px;top:450px;display:flex;flex-direction:column;gap:30px}
+.bs .r{display:flex;align-items:center;gap:24px}
+.bs .lq{flex:none;width:118px;height:118px;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#fff}
+.bs .lq img{width:100%;height:100%;object-fit:cover}
+.bs .in{flex:1}
+.bs .tk{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.bs .tk b{font-size:38px;color:#162526}
+.bs .tk span{font-size:26px;color:#7b8f8a;margin-left:12px;font-weight:400}
+.bs .tk em{font-style:normal;font-weight:700;font-size:44px}
+.bs .tr{height:26px;background:#edf3ef;border-radius:13px;overflow:hidden}
+.bs .br{height:100%;border-radius:13px}
+.ob{position:absolute;left:84px;right:84px;bottom:76px;font-size:28px;line-height:1.4;color:#3f5552}
+.ob b{color:#162526}
+"""
+
+
+def barras(itens, alta):
+    mx = max(abs(v) for _, _, v, _ in itens)
+    cor = "linear-gradient(90deg,#3fae72,#0f7a43)" if alta else "linear-gradient(90deg,#e07a6e,#c0392b)"
+    tc = "#0f7a43" if alta else "#c0392b"
+    out = ""
+    for t, n, v, lg in itens:
+        lq = f'<div class="lq"><img src="assets/logos_b3/{t}.png"></div>' if lg is True else f'<div class="lq" style="background:{lg}">{n}</div>'
+        out += (f'<div class="r">{lq}<div class="in"><div class="tk"><b>{t}<span>{n}</span></b><em class="num" style="color:{tc}">{pc(v)}</em></div>'
+                f'<div class="tr"><div class="br" style="width:{abs(v) / mx * 100:.1f}%;background:{cor}"></div></div></div></div>')
+    return out
+
+
+A = [("MGLU3", "Magalu", 127.29, True), ("HAPV3", "Hapvida", 74.29, True), ("CSAN3", "Cosan", 69.53, True),
+     ("BEEF3", "Minerva", 58.04, True), ("ASAI3", "Assaí", 44.29, True)]
+open("n2.html", "w").write(pag('<div class="t">As 5 ações que <b>mais subiram</b> em novembro 🚀</div>'
+                               f'<div class="bs">{barras(A, True)}</div>'
+                               '<div class="ob">Magalu <b>mais que dobrou</b> de preço no mês: saiu de R$ 5,35 para R$ 12,16.</div>', 60, CSS2))
+B = [("BRAV3", "Brava", -28.88, "#0d3b4f"), ("PETR3", "Petrobras ON", -21.71, True), ("PETR4", "Petrobras PN", -20.64, True),
+     ("PRIO3", "PRIO", -11.81, True), ("TEND3", "Tenda", -9.00, True)]
+open("n3.html", "w").write(pag('<div class="t">As 5 ações que <b>mais caíram</b> em novembro 📉</div>'
+                               f'<div class="bs">{barras(B, False)}</div>'
+                               '<div class="ob">Petróleo foi o setor que <b>mais apanhou</b>: 4 das 5 maiores quedas.</div>', 60, CSS2))
