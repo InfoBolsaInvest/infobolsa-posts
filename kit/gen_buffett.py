@@ -42,13 +42,13 @@ slides = []
 # 1. Capa
 FOTO = os.path.exists("assets/buffett.jpg")
 CSS1 = """
-.cp{position:absolute;left:84px;right:84px;top:250px}
+.cp{position:absolute;left:84px;right:84px;top:240px}
 .cp .k{font-size:26px;font-weight:700;letter-spacing:4px;color:#0f7a43}
-.cp h1{margin:18px 0 0;font-size:86px;line-height:1.02;letter-spacing:-3px;color:#162526;font-weight:700}
+.cp h1{margin:14px 0 0;font-size:80px;line-height:1.02;letter-spacing:-3px;color:#162526;font-weight:700}
 .cp h1 span{font-weight:400}
 .cp .s{margin-top:26px;font-size:34px;color:#3f5552;line-height:1.3}
-.fx{position:absolute;left:84px;right:84px;bottom:84px;height:520px;border-radius:36px;overflow:hidden;background:#162526}
-.fx img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.fx{position:absolute;left:84px;right:84px;bottom:70px;height:600px;border-radius:36px;overflow:hidden;background:#162526}
+.fx img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .fx .an{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff}
 .fx .an .y{font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1}
 .fx .an .y i{font-style:normal;color:#FFB400;margin:0 22px;font-weight:400}
