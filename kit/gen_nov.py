@@ -180,14 +180,15 @@ BASEV = """
 
 # Variação A: cartões coloridos claros com barra de tamanho
 CA = BASEV + """
+.t:after{display:none}
 .ib{position:absolute;left:84px;right:84px;top:420px;height:220px;background:#fff;border:2px solid #d7e9de;border-radius:32px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;box-shadow:0 14px 34px rgba(22,37,38,.07)}
 .ib small{display:block;font-size:24px;letter-spacing:3px;font-weight:700;color:#7b8f8a}
 .ib .v{font-size:96px;font-weight:700;letter-spacing:-3px;color:#0f7a43;line-height:1;margin:6px 0}
 .ib span{font-size:24px;color:#3f5552}
-.cc{position:absolute;left:84px;right:84px;top:680px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cc{position:absolute;left:84px;right:84px;top:670px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .cc .bx{border-radius:28px;padding:22px 22px 10px}
 .cc h3{margin:0 0 10px;font-size:30px;font-weight:700}
-.cc .r{display:flex;align-items:center;gap:14px;padding:12px 0}
+.cc .r{display:flex;align-items:center;gap:14px;padding:15px 0 13px}
 .cc .p{font-weight:700;font-size:28px}
 .cc .bar{height:8px;border-radius:4px;margin:-2px 0 4px 82px}
 """
