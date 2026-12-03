@@ -20,6 +20,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system
 .nav button{font:inherit;font-weight:500;border:1px solid #2f4a47;background:#1f3334;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
 .nav button:hover{border-color:var(--amar)}
 .nav .sem{font-size:18px;font-weight:600;margin-left:6px}
+.vis{display:flex;border:1px solid #2f4a47;border-radius:11px;overflow:hidden;margin-right:6px}
+.vis button{border:0;border-radius:0;background:transparent;min-width:84px}
+.vis button.on{background:var(--amar);color:#162526;font-weight:600}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:18px max(4vw,16px) 32px}
+.mes .dn{font-size:13px;font-weight:600;color:var(--sub);text-align:center;padding-bottom:2px}
+.cel{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:128px;padding:6px;display:flex;flex-direction:column;gap:5px;transition:.15s}
+.cel.fora{opacity:.45}
+.cel.hoje{border:2px solid var(--verde)}
+.cel.alvo{outline:3px dashed var(--amar);outline-offset:-3px}
+.cel .n{font-size:13px;font-weight:600;padding:0 2px}
+.cel.hoje .n{color:var(--verde)}
+.mp{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:4px;cursor:pointer;background:var(--bg)}
+.mp:hover{border-color:var(--verde)}
+.mp img,.mp .ph{width:34px;height:42px;border-radius:5px;object-fit:cover;flex:none;background:var(--line)}
+.mp div{font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mp b{display:block;font-size:12px}
+.mp b.ok{color:var(--verde)}
+.mp b:not(.ok){color:var(--amarink)}
+.cont{font-size:14px;color:var(--sub);padding:0 max(4vw,16px)}
 .aviso{margin:14px max(4vw,16px) 0;padding:10px 14px;border-radius:12px;background:var(--amarbg);color:var(--amarink);font-size:14px}
 .grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:18px max(4vw,16px) 32px}
 .dia{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:360px;display:flex;flex-direction:column;overflow:hidden;transition:.15s}
@@ -61,21 +80,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system
 .ed .msg.err{color:var(--erro)}
 .ed .msg.ok{color:var(--verde)}
 .leg{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--bg);border-radius:12px;padding:14px;margin:0}
-@media(max-width:1000px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.mp img,.mp .ph{display:none}}
+@media(max-width:620px){.mes{gap:3px}.cel{min-height:64px;padding:3px;border-radius:8px}.mp div{display:none}.mp{padding:2px 3px;justify-content:center}.mp b{font-size:10px}.mes .dn{font-size:11px}}
 @media(max-width:620px){.grade{grid-template-columns:minmax(0,1fr)}.dia{min-height:0}.box{grid-template-columns:minmax(0,1fr)}.post img,.post .ph{aspect-ratio:auto;max-height:420px}}
 </style>
 
 <header class="top">
   <h1>Calendário de posts <span>@infobolsainvestimentos</span></h1>
-  <p>Clique num post para ver a arte e a legenda. Para mudar o dia ou o horário, abra o post ou arraste para outro dia.</p>
+  <p>Clique num post para ver a arte e a legenda. Para mudar o dia ou o horário do Instagram, abra o post ou arraste para outro dia.</p>
   <div class="nav">
-    <button id="ant">‹ Semana anterior</button>
+    <div class="vis"><button id="vsem" class="on">Semana</button><button id="vmes">Mês</button></div>
+    <button id="ant">‹</button>
     <button id="hoje">Hoje</button>
-    <button id="prox">Próxima semana ›</button>
+    <button id="prox">›</button>
     <div class="sem" id="sem"></div>
   </div>
 </header>
 <div class="aviso" id="aviso" hidden></div>
+<p class="cont" id="cont" hidden></p>
 <main class="grade" id="grade"></main>
 <div class="modal" id="modal" hidden><div class="box">
   <div class="gal"><img id="mimg" alt=""><button class="nv l" id="ml" aria-label="Anterior">‹</button><button class="nv r" id="mr" aria-label="Próxima">›</button><div class="cnt" id="mcnt"></div></div>
@@ -106,12 +128,46 @@ const $=id=>document.getElementById(id);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const domingo=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x};
 const quando=p=>new Date(p.data+'T'+p.hora+':00-03:00');
-const S={posts:[],ini:domingo(new Date()),db:null,mcp:null,pode:false,atual:null,idx:0,arr:null};
+const S={posts:[],ini:domingo(new Date()),mes:new Date(new Date().getFullYear(),new Date().getMonth(),1),modo:'sem',db:null,mcp:null,pode:false,atual:null,idx:0};
+try{if(localStorage.getItem('modo')==='mes')S.modo='mes'}catch(e){}
 
 function aviso(t){const a=$('aviso');a.textContent=t||'';a.hidden=!t}
 
-function render(){
-  const g=$('grade');g.innerHTML='';
+function alvo(el,k){
+  el.ondragover=e=>{if(!S.pode)return;e.preventDefault();el.classList.add('alvo')};
+  el.ondragleave=()=>el.classList.remove('alvo');
+  el.ondrop=e=>{e.preventDefault();el.classList.remove('alvo');const p=S.posts.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(p)abrir(p,k)};
+}
+function arrasta(c,p,pub){if(S.pode&&!pub&&p.trigger){c.draggable=true;c.ondragstart=e=>{e.dataTransfer.setData('text/plain',p.id);e.dataTransfer.effectAllowed='move'}}}
+function render(){S.modo==='mes'?renderMes():renderSem();$('vsem').classList.toggle('on',S.modo!=='mes');$('vmes').classList.toggle('on',S.modo==='mes')}
+function renderMes(){
+  const g=$('grade');g.innerHTML='';g.className='mes';
+  const m=S.mes,ano=m.getFullYear(),mi=m.getMonth();
+  $('sem').textContent=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][mi]+' de '+ano;
+  DIAS.forEach(d=>{const h=document.createElement('div');h.className='dn';h.textContent=d;g.appendChild(h)});
+  const ini=domingo(new Date(ano,mi,1)),fim=new Date(ano,mi+1,0);
+  const hoje=ymd(new Date()),agora=new Date();
+  const d=new Date(ini);
+  while(d<=fim||d.getDay()!==0){
+    const k=ymd(d);
+    const el=document.createElement('div');el.className='cel'+(d.getMonth()!==mi?' fora':'')+(k===hoje?' hoje':'');
+    const n=document.createElement('div');n.className='n';n.textContent=d.getDate();el.appendChild(n);
+    S.posts.filter(p=>p.data===k).sort((a,b)=>a.hora.localeCompare(b.hora)).forEach(p=>{
+      const pub=quando(p)<=agora;
+      const c=document.createElement('div');c.className='mp';c.title=p.titulo||'';
+      let im;if(p.imgs&&p.imgs[0]){im=document.createElement('img');im.loading='lazy';im.alt='';im.src=p.imgs[0]}else{im=document.createElement('span');im.className='ph'}
+      const t=document.createElement('div');const b=document.createElement('b');b.className=pub?'ok':'';b.textContent=p.hora;t.appendChild(b);t.appendChild(document.createTextNode(p.titulo||''));
+      c.append(im,t);c.onclick=()=>abrir(p);arrasta(c,p,pub);el.appendChild(c);
+    });
+    alvo(el,k);g.appendChild(el);d.setDate(d.getDate()+1);
+  }
+  const fut=S.posts.filter(p=>quando(p)>agora).map(p=>p.data).sort();
+  const c=$('cont');
+  if(fut.length){const u=new Date(fut[fut.length-1]+'T12:00:00');c.textContent='Tem post programado até '+DIASL[u.getDay()]+', '+u.getDate()+' de '+MES[u.getMonth()]+' ('+fut.length+' na fila).';c.hidden=false}
+  else{c.textContent='Nenhum post programado para frente.';c.hidden=false}
+}
+function renderSem(){
+  const g=$('grade');g.innerHTML='';g.className='grade';$('cont').hidden=true;
   const fim=new Date(S.ini);fim.setDate(fim.getDate()+6);
   $('sem').textContent=S.ini.getDate()+' '+MES[S.ini.getMonth()]+' a '+fim.getDate()+' '+MES[fim.getMonth()]+' '+fim.getFullYear();
   const hoje=ymd(new Date()),agora=new Date();
@@ -135,12 +191,10 @@ function render(){
       const nb=document.createElement('div');nb.className='nb';nb.textContent=((p.imgs||[]).length>1?p.imgs.length+' artes · ':'')+(p.redes||[]).join(' + ');
       c.append(hr,im,tt,nb);
       c.onclick=()=>abrir(p);
-      if(S.pode&&!pub&&p.trigger){c.draggable=true;c.ondragstart=e=>{e.dataTransfer.setData('text/plain',p.id);e.dataTransfer.effectAllowed='move'}}
+      arrasta(c,p,pub);
       l.appendChild(c);
     });
-    el.ondragover=e=>{if(!S.pode)return;e.preventDefault();el.classList.add('alvo')};
-    el.ondragleave=()=>el.classList.remove('alvo');
-    el.ondrop=e=>{e.preventDefault();el.classList.remove('alvo');const p=S.posts.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(p)abrir(p,k)};
+    alvo(el,k);
     g.appendChild(el);
   }
 }
@@ -162,9 +216,14 @@ const fecha=()=>{$('modal').hidden=true};
 $('mfx').onclick=fecha;
 $('modal').onclick=e=>{if(e.target.id==='modal')fecha()};
 document.addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight'&&S.atual.imgs.length>1)$('mr').click();if(e.key==='ArrowLeft'&&S.atual.imgs.length>1)$('ml').click()});
-$('ant').onclick=()=>{S.ini.setDate(S.ini.getDate()-7);render()};
-$('prox').onclick=()=>{S.ini.setDate(S.ini.getDate()+7);render()};
-$('hoje').onclick=()=>{S.ini=domingo(new Date());render()};
+const passo=n=>{if(S.modo==='mes')S.mes=new Date(S.mes.getFullYear(),S.mes.getMonth()+n,1);else S.ini.setDate(S.ini.getDate()+7*n);render()};
+$('ant').onclick=()=>passo(-1);
+$('prox').onclick=()=>passo(1);
+$('hoje').onclick=()=>{S.ini=domingo(new Date());const h=new Date();S.mes=new Date(h.getFullYear(),h.getMonth(),1);render()};
+const modo=m=>{S.modo=m;try{localStorage.setItem('modo',m)}catch(e){}if(m==='mes')S.mes=new Date(S.ini.getFullYear(),S.ini.getMonth()+(S.ini.getDate()>24?1:0),1);render()};
+$('vsem').onclick=()=>modo('sem');
+$('vmes').onclick=()=>modo('mes');
+$('ant').setAttribute('aria-label','Anterior');$('prox').setAttribute('aria-label','Próximo');
 
 function erroTexto(e){
   const c=e&&e.code;
@@ -191,7 +250,7 @@ $('fm').onsubmit=async e=>{
   try{await S.db.doc('posts/'+p.id).update({data,hora,movido:true})}
   catch(err){m.textContent='O Instagram já foi remarcado, mas o calendário não salvou. Recarregue a página.';m.className='msg err';b.disabled=false;return}
   b.disabled=false;
-  m.textContent='Pronto: o Instagram sai '+legMeta({data,hora,redes:[]}).replace(/ · $/,'')+'. O Facebook continua no Planner: mude lá também.';m.className='msg ok';
+  m.textContent='Pronto: o Instagram sai '+legMeta({data,hora,redes:[]}).replace(/ · $/,'')+' no Instagram.';m.className='msg ok';
   $('mm').textContent=legMeta({...p,data,hora});
 };
 
