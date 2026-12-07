@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-07",
+ "ibov": {"pontos": "168.867", "var": -0.83},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,69", "var": -0.30},
+  {"rotulo": "Na semana", "var": -0.83}
+ ],
+ "altas": [["NATU3", "Natura", 6.48], ["BRAV3", "Brava Energia", 2.13], ["TIMS3", "TIM", 1.68], ["RADL3", "Raia Drogasil", 1.45], ["BEEF3", "Minerva", 1.33]],
+ "baixas": [["MGLU3", "Magazine Luiza", -12.60], ["CSMG3", "Copasa", -4.09], ["RAIL3", "Rumo", -4.02], ["PRIO3", "PRIO", -3.80], ["TEND3", "Tenda", -3.49]],
+ "fonte": "Fechamento de 07/12/2026. Fonte: B3"
+}
