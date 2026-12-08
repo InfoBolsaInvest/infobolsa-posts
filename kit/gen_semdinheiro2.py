@@ -12,6 +12,7 @@ tt = f"{tot:.2f}".replace(".", ",")
 it = "".join(f"<div><b>{t}:</b> R$ {p}</div>" for t, p in I)
 html = pag(f'<div class="t">"Eu não tenho dinheiro para<br>investir"</div>'
            f'<div class="l2" style="top:480px;row-gap:30px;font-size:46px">{it}</div>'
-           f'<div class="tot" style="top:1120px">Total: <span class="num">R$ {tt}</span></div>', 64)
+           f'<div class="tot" style="top:1090px">Total: <span class="num">R$ {tt}</span></div>'
+           f'<div class="fn" style="top:1250px">Fonte: StatusInvest, cotações de 08/12/2026.<br>Este conteúdo não é uma recomendação de compra ou venda.</div>', 64)
 open("sd.html", "w").write(html)
 print(tt)
