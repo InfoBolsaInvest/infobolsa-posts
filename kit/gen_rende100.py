@@ -18,34 +18,31 @@ def logo(t):
     return f'<span class="ni">{t[:2]}</span>'
 
 
-rows = "".join(f'<div class="r"><div class="tk">{logo(t)}<b>{t}</b></div><div class="num">R$ {f(1e5/p*d)}</div><div class="num">R$ {f(1e5/p*d*12)}</div></div>'
+rows = "".join(f'<div class="fiirow"><div><b>{t}</b></div><div class="num">R$ {f(1e5/p*d)}</div><div class="num">R$ {f(1e5/p*d*12)}</div></div>'
                for t, p, d in D)
 EXTRA = """
-body{background:linear-gradient(172deg,#ffffff 0%,#ffffff 58%,#eef6f1 100%)!important}
-.luz{position:absolute;inset:0;background:radial-gradient(ellipse 760px 620px at 100% 100%,rgba(15,122,67,.07),transparent 70%)}
+body{background:#fff!important}
 .cab{top:70px}
-.t{position:absolute;left:84px;right:84px;top:250px;font-weight:400;font-size:56px;line-height:1.15;letter-spacing:-1.5px;color:#162526}
+.t{position:absolute;left:84px;right:84px;top:262px;font-weight:400;font-size:56px;line-height:1.2;letter-spacing:-.5px;color:#111}
 .t b{font-weight:700}
-.tb{position:absolute;left:84px;right:84px;top:460px}
-.hh,.r{display:grid;grid-template-columns:1.15fr 1fr 1.1fr;align-items:center}
-.hh{font-size:21px;letter-spacing:1.5px;color:#7b8f8a;font-weight:600;padding-bottom:14px;border-bottom:3px solid #cdd9d3}
-.hh div:not(:first-child),.r div:not(:first-child){text-align:right}
-.r{height:95px;border-bottom:3px solid #cdd9d3;font-size:38px;color:#162526}
-.r .tk{display:flex;align-items:center;gap:16px}
-.r .tk img,.r .tk .ni{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}
-.r .tk .ni{background:#162526;color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
-.r b{font-size:40px;font-weight:700}
-.r div:last-child{font-weight:700}
-.fn{position:absolute;left:84px;right:84px;top:1215px;font-size:21px;line-height:1.5;color:#7b8f8a}
+.tb{position:absolute;left:70px;right:70px;top:470px}
+.fiihd,.fiirow{display:grid;grid-template-columns:1fr 1.05fr 1.15fr;align-items:center;text-align:center}
+.fiihd{font-size:21px;color:#333;padding-bottom:10px}
+.fiirow{height:90px;font-size:43px;color:#222}
+.fiihd>div,.fiirow>div{text-align:center!important;justify-self:center}
+.fiirow+.fiirow{border-top:2.5px solid #111}
+.fiirow b{font-size:46px;font-weight:700;color:#111;letter-spacing:.5px}
+.fn{position:absolute;left:60px;right:60px;top:1185px;text-align:center;font-size:24px;line-height:1.55;color:#333}
+.fn i{display:block;font-size:26px;margin-bottom:18px}
 """
 h = (f'<div class="cab"><div class="ft"><img src="assets/foto.png" alt=""></div>'
      f'<div><div class="nm">Douglas Medeiros {SELO}</div><div class="ar">@infobolsainvestimentos</div></div></div>')
 html = (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS.replace("FS/", FS)}{EXTRA}</style></head>'
-        f'<body style="--fg:#162526;--sub:#3f5552;--foto:#162526"><div class="luz"></div>{curva("branco")}{h}'
-        f'<div class="t">Veja quanto rendem <b>R$&nbsp;100&nbsp;mil</b> investidos em cada FII 👇</div>'
-        f'<div class="tb"><div class="hh"><div>FUNDO</div><div>POR MÊS</div><div>EM 12 MESES</div></div>{rows}</div>'
-        f'<div class="fn">Simulação com a cotação e o último rendimento de cada fundo. Fonte: Status Invest, 08/12/2026.<br>'
-        f'Não é recomendação de compra ou venda.</div>{SCRIPT}</body></html>')
+        f'<body style="--fg:#111;--sub:#333;--foto:#162526">{h}'
+        f'<div class="t">Veja quanto rende <b>100 MIL REAIS</b> investidos em cada&nbsp;FII&nbsp;👇</div>'
+        f'<div class="tb"><div class="fiihd"><div>FUNDO IMOBILIÁRIO</div><div>RENDIMENTO NO MÊS</div><div>RENDIMENTO NO ANO</div></div>{rows}</div>'
+        f'<div class="fn"><i>Valores com base no dia 08/12/26</i>Simulação com a cotação do dia e o último rendimento de cada fundo<br>'
+        f'Não é uma recomendação de compra ou venda de ativos</div>{SCRIPT}</body></html>')
 os.makedirs("../pronto/2026-12-rende100", exist_ok=True)
 open("r100.html", "w").write(html)
 os.system("python3 render.py r100.html ../pronto/2026-12-rende100/1.png >/dev/null")
