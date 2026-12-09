@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-09",
+ "ibov": {"pontos": "168.112", "var": 0.23},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,69", "var": -0.66},
+  {"rotulo": "Na semana", "var": -1.27}
+ ],
+ "altas": [["VBBR3", "Vibra", 5.49], ["MRVE3", "MRV", 4.51], ["CYRE3", "Cyrela", 4.19], ["UGPA3", "Ultrapar", 3.18], ["BPAC11", "BTG Pactual", 2.36]],
+ "baixas": [["CSAN3", "Cosan", -4.93], ["POMO4", "Marcopolo", -4.36], ["CSNA3", "CSN", -3.33], ["KLBN11", "Klabin", -3.13], ["BBAS3", "Banco do Brasil", -2.97]],
+ "fonte": "Fechamento de 09/12/2026. Fonte: B3"
+}
