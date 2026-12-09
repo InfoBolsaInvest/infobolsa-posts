@@ -90,6 +90,7 @@ def build(cfg):
         cred = json.load(open(cr)).get(os.path.basename(cfg["fundo"]), {}).get("credito")
         if cred:
             fonte = f"{fonte}. {cred}" if fonte else cred
+    if cfg.get("sem_fonte"): fonte = ""
     fonte = f'<div class="fonte">{fonte}</div>' if fonte else ""
     return f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS % p}</style></head><body>
