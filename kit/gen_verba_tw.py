@@ -41,8 +41,8 @@ def page(body, top=False):
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head>'
             f'<body><div class="wrap{" top" if top else ""}">{HD}{body}</div>{SCRIPT}</body></html>')
 html = page(
- '<p>🚨 Parlamentares contaram à Folha que o governo Lula ofereceu <b>R$ 10 milhões por deputado</b> e <b>R$ 30 milhões por senador</b> que votarem a favor do pacote fiscal.</p>'
- '<p>O dinheiro sai do Ministério da Saúde e vai para prefeituras indicadas por eles, sem registro de quem pediu.</p>'
+ '<p>🚨 <b>URGENTE: R$ 10 milhões por deputado e R$ 30 milhões por senador para aprovar o pacote fiscal.</b></p>'
+ '<p>Foi essa a oferta do governo Lula, segundo parlamentares ouvidos pela Folha. A verba sai do Ministério da Saúde para prefeituras indicadas por quem votar a favor.</p>'
  '<p>O governo diz que a informação "não procede".</p>'
  '<div class="midia" style="height:520px"><div class="lu" style="background-position:50% 4%"></div></div>')
 open("verba.html", "w").write(html)
