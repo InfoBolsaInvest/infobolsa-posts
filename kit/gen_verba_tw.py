@@ -44,6 +44,6 @@ html = page(
  '<p>🚨 <b>URGENTE: R$ 10 milhões por deputado e R$ 30 milhões por senador para aprovar o pacote fiscal.</b></p>'
  '<p>Foi essa a oferta do governo Lula, segundo parlamentares ouvidos pela Folha. A verba sai do Ministério da Saúde para prefeituras indicadas por quem votar a favor.</p>'
  '<p>O governo diz que a informação "não procede".</p>'
- '<div class="midia" style="height:520px"><div class="lu" style="background-position:50% 4%"></div></div>')
+ '<div class="midia" style="height:540px"><div class="lu" style="background-image:url(assets/lula3.jpg);background-position:50% 0%"></div></div>')
 open("verba.html", "w").write(html)
 os.system(f"python3 render.py verba.html {OUT}/twitter.png >/dev/null"); os.remove("verba.html")
