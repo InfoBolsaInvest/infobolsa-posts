@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-11",
+ "ibov": {"pontos": "165.174", "var": -0.24},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,75", "var": -0.56},
+  {"rotulo": "Na semana", "var": -3.00}
+ ],
+ "altas": [["YDUQ3", "Yduqs", 5.45], ["CURY3", "Cury", 2.97], ["AXIA3", "Axia", 2.37], ["AZZA3", "Azzas", 2.20], ["TEND3", "Tenda", 2.13]],
+ "baixas": [["HAPV3", "Hapvida", -10.09], ["PRIO3", "PRIO", -6.50], ["PETR3", "Petrobras ON", -4.31], ["PETR4", "Petrobras PN", -3.91], ["BRAV3", "Brava", -2.86]],
+ "fonte": "Fechamento de 11/12/2026. Fonte: B3"
+}
