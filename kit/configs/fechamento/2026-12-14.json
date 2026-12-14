@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-14",
+ "ibov": {"pontos": "163.550", "var": -0.98},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,77", "var": 0.41},
+  {"rotulo": "Na semana", "var": -0.98}
+ ],
+ "altas": [["COGN3", "Cogna", 4.71], ["MBRF3", "MBRF", 3.64], ["BEEF3", "Minerva", 3.19], ["CSMG3", "Copasa", 3.17], ["AURE3", "Auren", 2.33]],
+ "baixas": [["HAPV3", "Hapvida", -8.91], ["BRAV3", "Brava", -5.08], ["CSNA3", "CSN", -4.59], ["BRAP4", "Bradespar", -4.51], ["VALE3", "Vale", -4.33]],
+ "fonte": "Fechamento de 14/12/2026. Fonte: B3"
+}
