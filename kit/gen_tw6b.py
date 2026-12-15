@@ -35,8 +35,8 @@ posts = {
 "1-engie": page(
  '<p>A Engie fatura <b>R$ 26,7 mil por minuto.</b></p>'
  '<p>Isso dá 16 salários mínimos a cada 60 segundos. No ano, são <b>R$ 14 bilhões.</b></p>'
- '<p>Enquanto você lia isso, ela já faturou uns R$ 4 mil.</p>'
- f'<div class="m" style="height:470px;background:#00A7FF;border:0"><div style="background:url({L("EGIE3")}) center/contain no-repeat"></div></div>'),
+ '<p>Enquanto você lia isso, ela já faturou uns R$&nbsp;4&nbsp;mil.</p>'
+ f'<div class="m" style="height:470px">{foto(F("foto-real-dinheiro-1"), "EGIE3")}</div>'),
 "2-bb-bradesco": page(
  '<p>Mesmo trimestre. Dois bancões.</p>'
  '<p>Bradesco lucrou <b>R$ 7,1 bilhões.</b><br>Banco do Brasil lucrou <b>R$ 1,3 bilhão.</b></p>'
