@@ -6,25 +6,25 @@ from gen_inst import SELO, SCRIPT
 OUT = "../pronto/2026-12-15-mxrf-salario"; os.makedirs(OUT, exist_ok=True)
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;font-family:'Inter',Helvetica,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(ellipse at 80% 0%,#1F5E3A 0%,#162526 55%,#0C1516 100%)}
+html,body{width:1080px;height:1350px;font-family:'Inter',Helvetica,Arial,sans-serif;color:#0f1419;-webkit-font-smoothing:antialiased}
+body{background:#fff}
 .wrap{position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
 .hd{display:flex;align-items:center;gap:24px;margin-bottom:40px}
-.hd img{width:116px;height:116px;border-radius:50%;object-fit:cover;border:3px solid #FFB400}
+.hd img{width:116px;height:116px;border-radius:50%;object-fit:cover}
 .nm{font-size:38px;font-weight:700;display:flex;align-items:center;gap:10px}
 .nm svg{width:36px;height:36px}
-.ar{font-size:32px;color:#9FB3B0;margin-top:2px}
+.ar{font-size:32px;color:#536471;margin-top:2px}
 h1{font-size:58px;font-weight:400;line-height:1.22;letter-spacing:-.5px}
-h1 b{font-weight:800;color:#FFB400}
-.tk{display:flex;align-items:center;gap:30px;margin:46px 0 40px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:34px;padding:26px 34px}
-.tk .ic{width:150px;height:150px;border-radius:30px;background:#FFB400;display:flex;align-items:center;justify-content:center;flex:none}.tk .ic{overflow:hidden}.tk .ic img{width:100%;height:100%}
+h1 b{font-weight:800}
+.tk{display:flex;align-items:center;gap:30px;margin:46px 0 40px;background:#FFB400;border:0;border-radius:34px;padding:26px 34px}
+.tk .ic{width:150px;height:150px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.tk .ic{overflow:hidden}.tk .ic img{width:100%;height:100%}
 .tk div b{display:block;font-size:84px;font-weight:900;letter-spacing:-1px;line-height:1}
-.tk div span{font-size:28px;color:#9FB3B0}
-.ln{display:flex;justify-content:space-between;align-items:baseline;font-size:40px;padding:20px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
-.ln span{color:#C9D6D3}.ln b{font-weight:800}
-.tot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;background:#FFB400;color:#162526;border-radius:28px;padding:26px 34px}
+.tk div span{font-size:28px;color:#3d3420;font-weight:600}
+.ln{display:flex;justify-content:space-between;align-items:baseline;font-size:40px;padding:20px 4px;border-bottom:1px solid #eff3f4}
+.ln span{color:#536471}.ln b{font-weight:800}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;background:#0f1419;color:#fff;border-radius:28px;padding:26px 34px}
 .tot span{font-size:34px;font-weight:700}.tot b{font-size:60px;font-weight:900;letter-spacing:-1px}
-.fn{position:absolute;left:80px;right:80px;bottom:44px;font-size:21px;line-height:1.45;color:#7F9693;text-align:center}
+.fn{position:absolute;left:80px;right:80px;bottom:44px;font-size:21px;line-height:1.45;color:#8b98a5;text-align:center}
 """
 html = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="wrap">
 <div class="hd"><img src="assets/foto.png"><div><div class="nm">Douglas Medeiros {SELO}</div><div class="ar">@infobolsainvestimentos</div></div></div>
