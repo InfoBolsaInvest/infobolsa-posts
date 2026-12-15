@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-15",
+ "ibov": {"pontos": "162.466", "var": -0.66},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,77", "var": -0.03},
+  {"rotulo": "Na semana", "var": -1.64}
+ ],
+ "altas": [["YDUQ3", "Yduqs", 5.83], ["MGLU3", "Magazine Luiza", 3.89], ["ASAI3", "Assaí", 3.63], ["CEAB3", "C&A", 3.07], ["AZZA3", "Azzas", 2.44]],
+ "baixas": [["CSNA3", "CSN", -5.93], ["FLRY3", "Fleury", -2.77], ["SUZB3", "Suzano", -2.57], ["PRIO3", "PRIO", -2.46], ["NATU3", "Natura", -2.21]],
+ "fonte": "Fechamento de 15/12/2026. Fonte: B3"
+}
