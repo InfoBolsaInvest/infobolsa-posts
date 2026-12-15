@@ -108,7 +108,8 @@ body{{background:radial-gradient(ellipse at 30% 20%,#1E2C4F 0%,#121B33 50%,#0A10
 <div class="card"><div class="fz">FELIZ</div><div class="na">na</div><div class="tal">tal</div><div class="dt">25<br>DEZ</div>
 <div class="msg">Que neste <b>Natal</b> você sinta o calor da família e a alegria de mais um ano de <b>conquistas.</b></div></div>
 {svg_na}<div class="ar">@infobolsainvestimentos</div></body></html>'''
-for nome, h in (("natal", natal), ("ano-novo", novo)):
+if __name__ == "__main__":
+  for nome, h in (("natal", natal), ("ano-novo", novo)):
     open("festa.html", "w").write(h)
     os.system(f"python3 render.py festa.html {OUT}/{nome}.png >/dev/null")
-os.remove("festa.html")
+  os.remove("festa.html")
