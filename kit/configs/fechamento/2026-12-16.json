@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-16",
+ "ibov": {"pontos": "163.610", "var": 0.70},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,78", "var": 0.08},
+  {"rotulo": "Na semana", "var": -0.95}
+ ],
+ "altas": [["TEND3", "Tenda", 11.93], ["USIM5", "Usiminas", 6.59], ["CURY3", "Cury", 5.60], ["CSNA3", "CSN", 5.12], ["HAPV3", "Hapvida", 4.69]],
+ "baixas": [["MGLU3", "Magazine Luiza", -2.95], ["MOTV3", "Motiva", -1.67], ["VAMO3", "Vamos", -1.50], ["SANB11", "Santander", -1.34], ["SUZB3", "Suzano", -1.13]],
+ "fonte": "Fechamento de 16/12/2026. Fonte: B3"
+}
