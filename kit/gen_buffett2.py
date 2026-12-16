@@ -7,22 +7,22 @@ OUT = "../pronto/2026-12-16-buffett"; os.makedirs(OUT, exist_ok=True)
 A = "assets/buffett/"
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;font-family:'Inter',Helvetica,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(ellipse at 85% 0%,#1E4A35 0%,#162526 50%,#0D1718 100%)}
-.y{color:#FFB400}
-.ar{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:24px;color:#7F9693}
-.tag{display:inline-block;background:#FFB400;color:#162526;font-weight:800;font-size:24px;letter-spacing:2px;border-radius:40px;padding:10px 24px;text-transform:uppercase}
+html,body{width:1080px;height:1350px;font-family:'Inter',Helvetica,Arial,sans-serif;color:#0f1419;-webkit-font-smoothing:antialiased}
+body{background:#fff}
+.y{color:#E09B00}
+.ar{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:24px;color:#8b98a5}
+.tag{display:inline-block;background:#0f1419;color:#FFB400;font-weight:800;font-size:24px;letter-spacing:2px;border-radius:40px;padding:10px 24px;text-transform:uppercase}
 .tt{position:absolute;left:80px;right:80px;top:110px}
 .tt h2{font-size:58px;font-weight:800;line-height:1.12;letter-spacing:-.8px;margin-top:24px}
 .rk{position:absolute;left:80px;right:80px;display:flex;flex-direction:column;gap:30px}
-.r{display:flex;align-items:center;gap:32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:36px 34px}
+.r{display:flex;align-items:center;gap:32px;background:#F5F6F7;border:1px solid #E6E8EB;border-radius:32px;padding:36px 34px}
 .r .av{width:180px;height:180px;border-radius:50%;background-size:cover;background-position:center;flex:none;border:4px solid #FFB400}
 .r .tx{flex:1}
 .r .tx b{display:block;font-size:38px;font-weight:800}
-.r .tx span{display:block;font-size:28px;color:#B8C7C4;margin-top:6px;line-height:1.3}
+.r .tx span{display:block;font-size:28px;color:#536471;margin-top:6px;line-height:1.3}
 .r .v{text-align:right;flex:none}
-.r .v b{display:block;font-size:54px;font-weight:900;color:#FFB400;letter-spacing:-1px}
-.r .v span{display:block;font-size:24px;color:#B8C7C4}
+.r .v b{display:block;font-size:54px;font-weight:900;color:#0f1419;letter-spacing:-1px}
+.r .v span{display:block;font-size:24px;color:#536471}
 """
 def page(body, extra=""):
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}{extra}</style></head>'
@@ -39,10 +39,14 @@ capa = page('''<div class="ph"></div>
 <p>Família, assistente, diretor e até os funcionários da sede entraram na lista. Mas quase tudo foi para outro lugar.</p>
 <div class="sw">Arraste para o lado ➜</div></div>''',
 '''.ph{position:absolute;right:0;top:0;width:1080px;height:760px;background:url(assets/buffett/retrato2.jpg) 50% 20%/cover}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,37,38,0) 40%,#162526 98%)}
-.cp{position:absolute;left:80px;right:80px;top:700px}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,#0a0a0a 98%)}
+.cp{position:absolute;left:80px;right:80px;top:700px;color:#fff}
+body{background:#0a0a0a}
+.cp .y{color:#FFB400}
+.cp .tag{background:#FFB400;color:#0a0a0a}
+.ar{color:#777}
 .cp h1{font-size:84px;font-weight:900;line-height:1.04;letter-spacing:-1.5px;margin-top:26px}
-.cp p{font-size:33px;line-height:1.42;color:#C9D6D3;margin-top:24px}
+.cp p{font-size:33px;line-height:1.42;color:#cfcfcf;margin-top:24px}
 .sw{margin-top:34px;font-size:26px;font-weight:700;color:#FFB400}''')
 
 s2 = page('<div class="tt"><span class="tag">Quem trabalhava com ele</span><h2>Do menor para o maior valor 👇</h2></div><div class="rk" style="top:360px">'
@@ -52,7 +56,7 @@ s2 = page('<div class="tt"><span class="tag">Quem trabalhava com ele</span><h2>D
  + '</div>')
 
 s3 = page('<div class="tt"><span class="tag">A família</span><h2>Bastante dinheiro, mas longe de ser a maior parte</h2></div><div class="rk" style="top:400px">'
- + r(None, "Fundo de proteção", "Despesas médicas e emergências de 28 pessoas próximas", "US$ 20 mi", "≈ R$ 115,7 milhões", "#1F8A4C")
+ + r(None, "Fundo de proteção", "Despesas médicas e emergências de 28 pessoas próximas", "US$ 20 mi", "≈ R$ 115,7 milhões", "#FFB400")
  + r("filhos.jpg", "Cada um dos 3 filhos", "Mais fazenda, barco e terrenos em Omaha", "US$ 20 mi", "≈ R$ 115,7 milhões")
  + r("esposa.jpg", "Astrid, a esposa", "Mais a casa onde ele morava desde 1958", "US$ 100 mi", "≈ R$ 578,7 milhões")
  + '</div>')
@@ -62,11 +66,11 @@ s4 = page('''<div class="tt"><span class="tag">O grande vencedor</span></div>
 <p class="ex">Mais de <b class="y">99%</b> da fortuna vai para caridade. Os três filhos têm até o fim de 2034 para doar tudo.</p>
 <div class="ph2"></div>''',
 '''.big{position:absolute;left:80px;right:80px;top:200px}
-.big small{display:block;font-size:32px;color:#C9D6D3}
-.big b{display:block;font-size:170px;font-weight:900;letter-spacing:-5px;color:#FFB400;line-height:1.05;margin-top:10px}
+.big small{display:block;font-size:32px;color:#536471}
+.big b{display:block;font-size:170px;font-weight:900;letter-spacing:-5px;color:#0f1419;line-height:1.05;margin-top:10px}
 .big span{display:block;font-size:40px;font-weight:700}
 .ex{position:absolute;left:80px;right:80px;top:560px;font-size:38px;line-height:1.38}
-.ph2{position:absolute;left:80px;right:80px;top:760px;height:480px;border-radius:30px;background:url(assets/buffett/retrato1.jpg) 50% 30%/cover;border:4px solid rgba(255,180,0,.6)}''')
+.ph2{position:absolute;left:80px;right:80px;top:760px;height:480px;border-radius:30px;background:url(assets/buffett/retrato1.jpg) 50% 30%/cover;border:0}''')
 
 s5 = page('''<div class="c"><span class="tag">O que fica de lição</span>
 <h2>Seu patrimônio não precisa ser bilionário para ter um plano.</h2>
