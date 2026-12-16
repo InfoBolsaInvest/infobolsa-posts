@@ -1,133 +1,83 @@
 #!/usr/bin/env python3
-"""Carrossel 02/12/2026: a vida de Warren Buffett (1930-2026). Foto de capa opcional em assets/buffett.jpg."""
+"""Carrossel: testamento do Warren Buffett (fotos enviadas pelo Douglas)."""
 import os, sys
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ".")
-from gen_inst import CSS, FS, SELO, SCRIPT, curva
-
-BASE = """
-body{background:linear-gradient(172deg,#ffffff 0%,#ffffff 58%,#eef6f1 100%)!important}
-.luz{position:absolute;inset:0;background:radial-gradient(ellipse 760px 620px at 100% 100%,rgba(15,122,67,.07),transparent 70%)}
-.cab{top:70px}
-.t{position:absolute;left:84px;right:84px;top:245px;font-weight:400;font-size:var(--ts,60px);line-height:1.15;letter-spacing:-1px;color:#162526}
-.t b{font-weight:700}
-.t:after{content:'';display:block;width:110px;height:7px;border-radius:4px;background:#FFB400;margin-top:24px}
-.tag{position:absolute;left:84px;top:245px;font-size:24px;font-weight:700;letter-spacing:3px;color:#0f7a43}
-.pg{position:absolute;right:84px;bottom:56px;font-size:24px;color:#9aaba6}
-/* linha do tempo */
-.lt{position:absolute;left:84px;right:84px;top:var(--top,450px);border-top:3px solid #cdd9d3}
-.lt .r{display:grid;grid-template-columns:190px 1fr;align-items:center;column-gap:28px;min-height:var(--rh,150px);border-bottom:3px solid #cdd9d3;padding:14px 0;box-sizing:border-box}
-.lt .a{font-weight:700;font-size:50px;color:#0f7a43;letter-spacing:-1px;line-height:1}
-.lt .a small{display:block;font-size:22px;color:#7b8f8a;letter-spacing:0;font-weight:500;margin-top:6px}
-.lt .x{font-size:31px;line-height:1.32;color:#3f5552}
-.lt .x b{color:#162526}
+os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ".")
+from gen_inst import SCRIPT
+OUT = "../pronto/2026-12-16-buffett"; os.makedirs(OUT, exist_ok=True)
+A = "assets/buffett/"
+CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;font-family:'Inter',Helvetica,Arial,sans-serif;color:#162526;-webkit-font-smoothing:antialiased}
+body{background:#F4F2ED}
+.lg{position:absolute;top:56px;left:70px;height:58px}
+.hl{color:#D97706}
+.ar{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:24px;color:#8a8f8c;letter-spacing:.5px}
+h2{position:absolute;left:70px;right:70px;top:150px;font-size:54px;font-weight:800;line-height:1.18;letter-spacing:-.8px}
+.list{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;gap:20px}
+.it{display:flex;align-items:center;gap:36px;background:#fff;border-radius:30px;padding:18px;box-shadow:0 6px 24px rgba(22,37,38,.07)}
+.it .ph{width:290px;height:196px;border-radius:20px;background-size:cover;background-position:center;flex:none}
+.it p{font-size:34px;line-height:1.28}
+.it p b{font-weight:800}
+.it small{display:block;font-size:24px;color:#6b7472;margin-top:6px}
 """
+def page(body, cls=""):
+    return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head>'
+            f'<body class="{cls}"><img class="lg" src="assets/logo_infobolsa_claro.png">{body}'
+            f'<div class="ar">@infobolsainvestimentos</div>{SCRIPT}</body></html>')
+def it(img, txt, sub="", bg=""):
+    s = f'<small>{sub}</small>' if sub else ""
+    st = f"background-image:url({A}{img})" if img else f"background:{bg}"
+    inner = '<span style="font-size:96px">🏥</span>' if not img else ""
+    return f'<div class="it"><div class="ph" style="{st};display:flex;align-items:center;justify-content:center">{inner}</div><p>{txt}{s}</p></div>'
 
+capa = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}
+body{{background:#162526}}
+.bg{{position:absolute;inset:0 0 380px 0;background:url({A}retrato2.jpg) 50% 20%/cover}}
+.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,37,38,0) 45%,#162526 100%)}}
+.tx{{position:absolute;left:70px;right:70px;bottom:120px;color:#fff}}
+.tx h1{{font-size:82px;font-weight:900;line-height:1.05;letter-spacing:-1.5px}}
+.tx h1 span{{color:#FFB400}}
+.tx p{{font-size:33px;line-height:1.4;color:#D5DEDC;margin-top:26px}}
+.ar{{color:#9FB3B0}}
+</style></head><body><div class="bg"></div>
+<div class="tx"><h1>Buffett deixou <span>R$ 579 mil</span> para cada funcionário da sede</h1>
+<p>Cada filho recebe US$ 20 milhões. As ações da Berkshire, cerca de US$ 157 bilhões, vão para a fundação da família.</p></div>
+<div class="ar">@infobolsainvestimentos</div>{SCRIPT}</body></html>'''
 
-def pag(corpo, ts=60, extra="", n=None):
-    h = (f'<div class="cab"><div class="ft"><img src="assets/foto.png" alt=""></div>'
-         f'<div><div class="nm">Douglas Medeiros {SELO}</div><div class="ar">@infobolsainvestimentos</div></div></div>')
-    pg = ""
-    return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS.replace("FS/", FS)}{BASE}{extra}</style></head>'
-            f'<body style="--fg:#162526;--sub:#3f5552;--foto:#162526;--ts:{ts}px"><div class="luz"></div>{curva("branco")}{h}{corpo}{pg}{SCRIPT}</body></html>')
-
-
-def linha(itens, top=450, rh=150):
-    rs = "".join(f'<div class="r"><div class="a num">{a}</div><div class="x">{x}</div></div>' for a, x in itens)
-    return f'<div class="lt" style="--top:{top}px;--rh:{rh}px">{rs}</div>'
-
-
-slides = []
-
-# 1. Capa
-FOTO = os.path.exists("assets/buffett.jpg")
-CSS1 = """
-.cp{position:absolute;left:84px;right:84px;top:240px}
-.cp .k{font-size:26px;font-weight:700;letter-spacing:4px;color:#0f7a43}
-.cp h1{margin:14px 0 0;font-size:80px;line-height:1.02;letter-spacing:-3px;color:#162526;font-weight:700}
-.cp h1 span{font-weight:400}
-.cp .s{margin-top:26px;font-size:34px;color:#3f5552;line-height:1.3}
-.fx{position:absolute;left:84px;right:84px;bottom:70px;height:600px;border-radius:36px;overflow:hidden;background:#162526}
-.fx img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-.fx .an{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff}
-.fx .an .y{font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1}
-.fx .an .y i{font-style:normal;color:#FFB400;margin:0 22px;font-weight:400}
-.fx .an .o{font-size:32px;letter-spacing:6px;color:#9fc9b0;margin-top:20px}
-.fx .bd{position:absolute;left:30px;bottom:30px;background:rgba(22,37,38,.85);color:#fff;border-radius:18px;padding:14px 24px;font-size:30px;font-weight:700}
-.fx .bd span{color:#FFB400}
-"""
-if FOTO:
-    fx = '<div class="fx"><img src="assets/buffett.jpg"><div class="bd">1930 <span>·</span> 2026</div></div>'
-else:
-    fx = '<div class="fx"><div class="an"><div class="y num">1930<i>·</i>2026</div><div class="o">O ORÁCULO DE OMAHA</div></div></div>'
-slides.append(pag('<div class="cp"><div class="k">MORRE AOS 96 ANOS</div>'
-                  '<h1>Warren Buffett<br><span>o maior investidor da história</span></h1>'
-                  '<div class="s">A vida dele, do começo ao fim 👉</div></div>' + fx, 60, CSS1))
-
-# 2. Infância
-slides.append(pag('<div class="tag">O COMEÇO</div><div class="t" style="top:290px">Um menino que <b>já pensava em dinheiro</b></div>'
-                  + linha([("1930", "Nasce em <b>30 de agosto</b>, em Omaha, nos Estados Unidos. O pai era corretor de ações."),
-                           ("6 anos", "Compra Coca-Cola em caixa e <b>revende de porta em porta</b>, com chiclete e revista."),
-                           ("11 anos", "Compra suas <b>primeiras ações</b>: 3 papéis da Cities Service a US$ 38 cada."),
-                           ("13 anos", "Faz a <b>primeira declaração de imposto de renda</b>, com o que ganhava entregando jornal."),
-                           ("1949", "Lê <b>O Investidor Inteligente</b>, de Benjamin Graham. O livro muda a vida dele.")], 530, 148), 60, n=2))
-
-# 3. Formação
-slides.append(pag('<div class="tag">APRENDENDO COM O MESTRE</div><div class="t" style="top:290px">Rejeitado por Harvard, <b>aluno de Graham</b></div>'
-                  + linha([("1950", "É <b>recusado por Harvard</b> e vai para Columbia, onde Graham dava aula."),
-                           ("1951", "Termina o <b>mestrado em economia</b> em Columbia."),
-                           ("1954", "Vai <b>trabalhar com Graham</b>, na Graham-Newman."),
-                           ("1956", "Volta para Omaha e cria a <b>Buffett Partnership</b>, cuidando do dinheiro de amigos e família."),
-                           ("1958", "Compra a casa onde morou até o fim da vida, por <b>US$ 31.500</b>.")], 530, 148), 60, n=3))
-
-# 4. Berkshire
-slides.append(pag('<div class="tag">O IMPÉRIO</div><div class="t" style="top:290px">De uma tecelagem falida <b>a US$ 1 trilhão</b></div>'
-                  + linha([("1965", "Assume a <b>Berkshire Hathaway</b>, uma fábrica de tecidos em crise. Ele mesmo dizia que foi um erro."),
-                           ("1972", "Compra a <b>See's Candies</b> e aprende a pagar mais caro por empresa boa."),
-                           ("1988", "Começa a comprar <b>Coca-Cola</b>. Nunca mais vendeu."),
-                           ("1996", "Fica com <b>100% da GEICO</b>, seguradora que vira o motor da Berkshire."),
-                           ("2008", "Na crise, enquanto todos vendiam, <b>coloca dinheiro no Goldman Sachs</b>.")], 530, 148), 60, n=4))
-
-# 5. Números
-CSS5 = """
-.nu{position:absolute;left:84px;right:84px;top:450px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.nu .c{background:#fff;border:1.5px solid #e3ece7;border-radius:28px;padding:44px 34px;box-shadow:0 10px 26px rgba(22,37,38,.05)}
-.nu .c.d{background:#162526;border:none}
-.nu .v{font-weight:700;font-size:70px;letter-spacing:-2px;color:#0f7a43;line-height:1}
-.nu .c.d .v{color:#FFB400}
-.nu .l{font-size:29px;line-height:1.3;color:#3f5552;margin-top:12px}
-.nu .c.d .l{color:#dbe6e1}
-.nu .w{grid-column:1/3}
-"""
-C = [("w d", "5,4 milhões %", "foi quanto subiu a ação da Berkshire de 1965 a 2025. O índice S&amp;P 500 subiu 37 mil % no mesmo período."),
-     ("", "US$ 1,1 tri", "é o valor da Berkshire hoje"),
-     ("", "US$ 158 bi", "era a fortuna dele, segundo a Forbes"),
-     ("", "99%", "da fortuna prometida para doação"),
-     ("", "96 anos", "e morando na mesma casa desde 1958")]
-cards = "".join(f'<div class="c {k}{" w" if "w" in k else ""}"><div class="v num">{v}</div><div class="l">{l}</div></div>' for k, v, l in C)
-slides.append(pag('<div class="t">A vida dele <b>em números</b></div>' f'<div class="nu">{cards}</div>', 64, CSS5, n=5))
-
-# 6. Fim
-slides.append(pag('<div class="tag">A SAÍDA DE CENA</div><div class="t" style="top:290px">Doou quase tudo e <b>passou o bastão</b></div>'
-                  + linha([("2010", "Cria o <b>Giving Pledge</b> com Bill e Melinda Gates e promete doar mais de 99% da fortuna."),
-                           ("2016", "Começa a comprar <b>Apple</b>, que vira a maior posição da Berkshire."),
-                           ("2023", "Morre <b>Charlie Munger</b>, o sócio de toda a vida, aos 99 anos."),
-                           ("2026", "<b>Greg Abel</b> assume como CEO. Em setembro, Buffett deixa a presidência do conselho."),
-                           ("1º/12", "Morre aos <b>96 anos</b>. A notícia é confirmada pela Berkshire.")], 530, 148), 60, n=6))
-
-# 7. Lições
-CSS7 = """
-.li{position:absolute;left:84px;right:84px;top:450px;display:flex;flex-direction:column;gap:22px}
-.li .q{background:#fff;border:1.5px solid #e3ece7;border-left:10px solid #FFB400;border-radius:24px;padding:28px 34px;box-shadow:0 10px 26px rgba(22,37,38,.05)}
-.li .q p{margin:0;font-size:36px;font-weight:700;color:#162526;line-height:1.25}
-.li .q span{display:block;margin-top:10px;font-size:27px;color:#3f5552;line-height:1.3}
-"""
-Q = [("“Regra nº 1: nunca perca dinheiro. Regra nº 2: nunca esqueça a regra nº 1.”", "Antes de pensar no ganho, pense no risco."),
-     ("“Seja ganancioso quando os outros têm medo.”", "As melhores compras dele foram feitas nas crises."),
-     ("“Nosso prazo favorito é para sempre.”", "Comprar empresas boas e deixar o tempo trabalhar."),
-     ("“Preço é o que você paga. Valor é o que você leva.”", "Ação barata nem sempre é boa compra.")]
-qs = "".join(f'<div class="q"><p>{a}</p><span>{b}</span></div>' for a, b in Q)
-slides.append(pag('<div class="t">O que <b>ele deixou</b> para nós</div>' f'<div class="li">{qs}</div>', 64, CSS7, n=7))
-
-for i, h in enumerate(slides, 1):
-    open(f"b{i}.html", "w").write(h)
+s2 = page('<h2>O testamento foi atualizado em julho de 2024 e veio a público depois da morte de Buffett, em 1º de dezembro, aos 96 anos.</h2>'
+ '<div class="list" style="top:450px">'
+ + it("esposa.jpg", 'A esposa, Astrid, recebe <b class="hl">US$ 100 milhões</b> e a casa da família.', "Cerca de R$ 578,7 milhões")
+ + it("filhos.jpg", 'Cada um dos três filhos recebe <b class="hl">US$ 20 milhões.</b>', "Cerca de R$ 115,7 milhões cada")
+ + it("acena.jpg", 'Os filhos também ficam com a <b>fazenda</b> em Nebraska, um <b>barco</b> e terrenos em Omaha.')
+ + '</div>')
+s3 = page('<div class="list" style="top:150px">'
+ + it("debbie.jpg", 'A assistente <b>Debbie Bosanek</b> recebe <b class="hl">US$ 3 milhões.</b>', "Cerca de R$ 17,4 milhões")
+ + it("hamburg.jpg", '<b>Marc Hamburg</b>, diretor financeiro da Berkshire, recebe <b class="hl">US$ 2 milhões.</b>', "Cerca de R$ 11,6 milhões")
+ + it("sede.jpg", 'Cada um dos cerca de 24 funcionários da sede com 6 meses de casa recebe <b class="hl">ao menos US$ 100 mil.</b>', "Cerca de R$ 579 mil")
+ + it("", 'Um fundo de <b class="hl">US$ 20 milhões</b> vai cobrir despesas médicas e emergências de 28 pessoas próximas.', "", "#FFB400")
+ + '</div>')
+s4 = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}
+h2{{top:150px}}
+.sub{{position:absolute;left:70px;right:70px;top:300px;font-size:34px;line-height:1.42;color:#3d4a49}}
+.ph{{position:absolute;left:70px;right:70px;top:520px;height:720px;border-radius:30px;background:url({A}retrato1.jpg) 50% 25%/cover}}
+</style></head><body><img class="lg" src="assets/logo_infobolsa_claro.png">
+<h2>Mais de 99% da fortuna vai para a <span class="hl">caridade.</span></h2>
+<div class="sub">As ações da Berkshire, cerca de <b>US$ 157 bilhões</b> (uns R$ 908 bilhões), vão para a fundação da família. Os três filhos têm até o fim de 2034 para doar tudo.</div>
+<div class="ph"></div><div class="ar">@infobolsainvestimentos</div>{SCRIPT}</body></html>'''
+s5 = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}
+body{{background:#162526;color:#fff}}
+.c{{position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}}
+.c h2{{position:static;font-size:66px;line-height:1.12}}
+.c h2 span{{color:#FFB400}}
+.c p{{font-size:36px;line-height:1.45;color:#D5DEDC;margin-top:34px}}
+.c p b{{color:#fff}}
+.ar{{color:#9FB3B0}}
+</style></head><body><img class="lg" src="assets/logo_infobolsa.png">
+<div class="c"><h2>A lição vale para qualquer patrimônio: <span>sucessão se planeja antes.</span></h2>
+<p>Buffett deixou tudo definido: quanto vai para cada um, quem cuida da divisão e até o prazo das doações.</p>
+<p>Com isso, a família não precisa decidir nada no meio do luto. <b>Se esse assunto ainda não está resolvido na sua casa, coloque na agenda de 2027.</b></p></div>
+<div class="ar">@infobolsainvestimentos</div>{SCRIPT}</body></html>'''
+for i, h in enumerate([capa, s2, s3, s4, s5], 1):
+    open("bf.html", "w").write(h)
+    os.system(f"python3 render.py bf.html {OUT}/{i}.png >/dev/null")
+os.remove("bf.html")
