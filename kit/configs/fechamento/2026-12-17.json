@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-17",
+ "ibov": {"pontos": "165.026", "var": 0.87},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,68", "var": -1.72},
+  {"rotulo": "Na semana", "var": -0.09}
+ ],
+ "altas": [["DIRR3", "Direcional", 6.44], ["TEND3", "Tenda", 3.90], ["PETR4", "Petrobras PN", 3.03], ["PRIO3", "PRIO", 3.03], ["UGPA3", "Ultrapar", 2.95]],
+ "baixas": [["VIVA3", "Vivara", -3.60], ["CSMG3", "Copasa", -3.26], ["AZZA3", "Azzas", -2.80], ["SUZB3", "Suzano", -2.61], ["BEEF3", "Minerva", -2.50]],
+ "fonte": "Fechamento de 17/12/2026. Fonte: B3"
+}
