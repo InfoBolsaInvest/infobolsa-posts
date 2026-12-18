@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-18",
+ "ibov": {"pontos": "165.061", "var": 0.02},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,66", "var": -0.31},
+  {"rotulo": "Na semana", "var": -0.07}
+ ],
+ "altas": [["ASAI3", "Assaí", 6.14], ["NATU3", "Natura", 4.19], ["LREN3", "Renner", 2.29], ["CSAN3", "Cosan", 1.90], ["CEAB3", "C&A", 1.82]],
+ "baixas": [["TEND3", "Tenda", -7.39], ["MRVE3", "MRV", -6.84], ["CSMG3", "Copasa", -4.93], ["RADL3", "Raia Drogasil", -3.33], ["VBBR3", "Vibra", -3.24]],
+ "fonte": "Fechamento de 18/12/2026. Fonte: B3"
+}
