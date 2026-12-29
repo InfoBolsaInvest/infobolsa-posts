@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-29",
+ "ibov": {"pontos": "168.225", "var": 0.74},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,68", "var": -0.03},
+  {"rotulo": "Na semana", "var": 0.74}
+ ],
+ "altas": [["HAPV3", "Hapvida", 6.71], ["ASAI3", "Assaí", 4.26], ["VBBR3", "Vibra", 3.95], ["CSAN3", "Cosan", 3.85], ["UGPA3", "Ultrapar", 3.85]],
+ "baixas": [["MGLU3", "Magazine Luiza", -19.76], ["BEEF3", "Minerva", -2.69], ["NATU3", "Natura", -1.03], ["CSMG3", "Copasa", -0.82], ["VALE3", "Vale", -0.69]],
+ "fonte": "Fechamento de 29/12/2026. Fonte: B3"
+}
