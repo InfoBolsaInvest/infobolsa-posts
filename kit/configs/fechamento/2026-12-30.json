@@ -1,0 +1,11 @@
+{
+ "data": "2026-12-30",
+ "ibov": {"pontos": "168.104", "var": -0.07},
+ "extras": [
+  {"rotulo": "Dólar", "valor": "R$ 5,73", "var": 0.89},
+  {"rotulo": "Na semana", "var": 0.67}
+ ],
+ "altas": [["MBRF3", "MBRF", 7.93], ["BEEF3", "Minerva", 4.70], ["AZZA3", "Azzas", 2.98], ["MGLU3", "Magazine Luiza", 2.60], ["RAIL3", "Rumo", 1.64]],
+ "baixas": [["BRAV3", "Brava", -4.02], ["HAPV3", "Hapvida", -2.10], ["VALE3", "Vale", -1.42], ["SMFT3", "Smart Fit", -0.99], ["PETR3", "Petrobras", -0.92]],
+ "fonte": "Fechamento de 30/12/2026. Fonte: B3"
+}
